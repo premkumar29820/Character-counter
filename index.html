@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--font styles-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Della+Respira&display=swap" rel="stylesheet">
+    <title>Character Counter</title>
+    <style>
+        body {
+            font-family: 'Della Respira', sans-serif;
+            background: linear-gradient(to right, #85f9fd, #38bdd8);
+            height: 100vh;
+            Display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 350px;
+            height: fit-content;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, .15);
+            backdrop-filter: blur(100px);
+            box-shadow: rgba(0, 0, 0, 0.19) 0px 10px 20px, rgba(0, 0, 0, 0.23) 0px 6px 6px;
+            position: relative;
+        }
+
+        .container h2 {
+            font-size: 40px;
+        }
+
+        textarea {
+
+            width: 95%;
+            height: 120px;
+            padding: 10px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, .15);
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: black;
+        }
+
+        #count {
+            margin-top: 10px;
+        }
+
+        #remaining {
+             margin-top: 10px;
+        }
+
+
+        #warning {
+            color: red;
+            text-align: center;
+        }
+        .counter{
+            display:flex;
+            vertical-align: top;
+           justify-content: space-between;
+        }
+
+        button {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 5px 155px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            border-radius: 10px;
+            background-color: black;
+            color: white;
+            box-shadow: rgba(0, 0, 0, 0.19) 0px 10px 20px, rgba(0, 0, 0, 0.23) 0px 6px 6px;
+        }
+
+        button:disabled {
+            background: gray;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>character counter</h1>
+        <p id="warning"></p>
+
+        <textarea id="textArea" placeholder="Type your message..." maxlength="200"></textarea>
+
+        <div class="counter">
+            <p id="count">0/200 characters</p>
+            <p id="remaining">Remaining: 200 </p>
+        </div>
+
+        <button id="reset-btn" disabled>Reset</button>
+
+
+
+    </div>
+
+    <script>
+        var textArea = document.getElementById("textArea")
+        var count = document.getElementById("count")
+        var warning = document.getElementById("warning")
+        var remaining = document.getElementById("remaining")
+        var resetBtn = document.getElementById("reset-btn")
+        var maxLength = 200
+
+
+        textArea.addEventListener("input", function () {
+            const currentLength = textArea.value.length
+            count.textContent = `${currentLength}/200 characters`
+
+            if (currentLength == maxLength) {
+                warning.innerHTML = "You have exceeded the character limit!"
+                resetBtn.disabled = false
+            }
+            else {
+                warning.innerHTML = ""
+                resetBtn.disabled = true
+            }
+
+        })
+        var remaining = document.getElementById("remaining");
+
+        textArea.addEventListener("input", function () {
+
+            var currentLength = textArea.value.length
+
+            var remainingCharacters = 200 - currentLength
+
+            remaining.textContent = `Remaining: ${remainingCharacters}`
+
+        })
+        resetBtn.addEventListener("click", function () {
+
+            textArea.value = ""
+
+            count.textContent = "0/200 characters"
+            remaining.textContent="Remaining: 200"
+
+            warning.textContent = ""
+
+        })
+         resetBtn.addEventListener("click", function () {
+            alert("Your Character Counter is Reseted") 
+        })
+
+
+    </script>
+
+</body>
+
+</html>
