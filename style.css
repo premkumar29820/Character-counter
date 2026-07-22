@@ -1,0 +1,77 @@
+
+        body {
+            font-family: 'Della Respira', sans-serif;
+            background: linear-gradient(to right, #85f9fd, #38bdd8);
+            height: 100vh;
+            Display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 350px;
+            height: fit-content;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, .15);
+            backdrop-filter: blur(100px);
+            box-shadow: rgba(0, 0, 0, 0.19) 0px 10px 20px, rgba(0, 0, 0, 0.23) 0px 6px 6px;
+            position: relative;
+        }
+
+        .container h2 {
+            font-size: 40px;
+        }
+
+        textarea {
+
+            width: 95%;
+            height: 120px;
+            padding: 10px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, .15);
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: black;
+        }
+
+        #count {
+            margin-top: 10px;
+        }
+
+        #remaining {
+             margin-top: 10px;
+        }
+
+
+        #warning {
+            color: red;
+            text-align: center;
+        }
+        .counter{
+            display:flex;
+            vertical-align: top;
+           justify-content: space-between;
+        }
+
+        button {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 5px 155px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            border-radius: 10px;
+            background-color: black;
+            color: white;
+            box-shadow: rgba(0, 0, 0, 0.19) 0px 10px 20px, rgba(0, 0, 0, 0.23) 0px 6px 6px;
+        }
+
+        button:disabled {
+            background: gray;
+            cursor: not-allowed;
+        }
+  
